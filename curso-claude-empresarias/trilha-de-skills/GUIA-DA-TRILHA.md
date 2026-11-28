@@ -4,13 +4,15 @@ Material de apoio do Módulo 1 | Claude para Empresárias
 
 ## O que você está recebendo
 
-Três skills prontas, que transformam o que você praticou em aula em um procedimento que o Claude repete sempre igual, no padrão da sua marca:
+Cinco skills prontas, que transformam o que você praticou em aula em um procedimento que o Claude repete sempre igual, no padrão da sua marca:
 
 | Skill | Arquivo | O que faz |
 |---|---|---|
 | Post | `post-instagram.zip` | Legenda com gancho, desenvolvimento e chamada para ação, mais frases para a imagem e hashtags |
 | Carrossel | `carrossel-instagram.zip` | Texto de cada slide, legenda e versão visual nas cores da sua marca |
 | Vídeo | `video-reels.zip` | Roteiro de Reels ou, a partir da transcrição, plano de cortes, legendas, título e capa |
+| Edição de vídeo | `editar-video.zip` | Edita o arquivo de verdade: corta silêncios e erros, ajusta para vertical, nivela o áudio e coloca legendas. Sem ferramenta de vídeo disponível, entrega o passo a passo para o CapCut |
+| Calendário | `calendario-conteudo.zip` | Planeja o mês inteiro por pilar e formato, com temas, ganchos, chamadas e stories de apoio |
 
 Lembrete: uma skill é um procedimento padrão. Você ensina uma vez e, depois, basta pedir "crie um carrossel sobre [tema]".
 
@@ -39,7 +41,7 @@ Os nomes dos menus podem mudar um pouco conforme a versão e o plano do Claude. 
 
 Atalho para quem não quer editar arquivos: instale a skill como está. Na primeira vez que você usar, ela vai perceber os campos em branco e perguntar os seus dados. Depois, peça ao Claude que gere uma versão já preenchida da skill para você reinstalar.
 
-## A trilha em 3 semanas
+## A trilha em 4 semanas
 
 **Semana 1: Post**
 - Instale (ou cole no Projeto) a skill de Post.
@@ -58,8 +60,17 @@ Atalho para quem não quer editar arquivos: instale a skill como está. Na prime
 - Peça um roteiro, grave pelo celular e suba no CapCut.
 - Gere as legendas automáticas no CapCut, copie a transcrição e peça o plano de edição.
 - Desafio: edite seguindo os cortes indicados e publique.
+- Desafio extra: instale a skill de Edição de vídeo e peça ao Claude que edite o arquivo por você.
 
-**Fechamento da trilha:** um post, um carrossel e um vídeo publicados, feitos com as suas skills. Traga os resultados para a turma.
+Sobre a skill de Edição de vídeo: para cortar o arquivo de verdade, o Claude precisa conseguir rodar ferramentas de vídeo. Isso funciona melhor no **Cowork** (aplicativo de computador), dando acesso à pasta onde está a gravação. No chat comum, vídeos grandes podem não ser aceitos. Nesse caso, a skill entrega o passo a passo para você editar no CapCut. Ela nunca mexe no arquivo original e sempre mostra o plano antes de editar.
+
+**Semana 4: Calendário**
+- Instale a skill de Calendário.
+- Planeje o próximo mês com a frequência que você realmente consegue cumprir.
+- Produza os conteúdos da primeira semana usando as skills de post, carrossel e vídeo.
+- Desafio: exporte o calendário como planilha e marque cada publicação feita.
+
+**Fechamento da trilha:** um post, um carrossel e um vídeo publicados, e o próximo mês planejado, tudo feito com as suas skills. Traga os resultados para a turma.
 
 ## Cuidados antes de publicar
 
