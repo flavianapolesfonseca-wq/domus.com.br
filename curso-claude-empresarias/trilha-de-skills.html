@@ -1,0 +1,321 @@
+<title>Trilha de Skills</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: faixa marsala de abertura, depois uma coluna de leitura com as etapas em sequência */
+:root {
+  --marsala: #8A2D3B; --marsala-esc: #5E1F2A; --rosa: #F7DDE0; --rosa-claro: #FCF0F2;
+  --bg: #FFFFFF; --fg: #3A1A20; --suave: #7A5560; --linha: #EBCFD4; --card: #FFFFFF;
+  --acento: #8A2D3B; --sobre-acento: #FFFFFF; --ok: #2F7D4F;
+  --display: "DM Serif Display", Cambria, Georgia, serif;
+  --texto: Inter, "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1E1114; --fg: #F6E6E9; --suave: #C9A7AE; --linha: #4A2A31; --card: #2A171B;
+  --rosa: #3A1F25; --rosa-claro: #26151A; --acento: #E39AA6; --sobre-acento: #2A0F15; --ok: #7CCB98; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #1E1114; --fg: #F6E6E9; --suave: #C9A7AE; --linha: #4A2A31; --card: #2A171B;
+  --rosa: #3A1F25; --rosa-claro: #26151A; --acento: #E39AA6; --sobre-acento: #2A0F15; --ok: #7CCB98; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--texto); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.hero { background: var(--marsala); color: #FFFFFF; margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 3rem); padding-bottom: 2.5rem; }
+.hero .rotulo { color: #F7DDE0; }
+.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.4rem, 7vw, 3.6rem); line-height: 1.05; margin: .3rem 0 .8rem; text-wrap: balance; }
+.hero p.lead { max-width: 58ch; margin: 0 0 1.6rem; color: #FBE9EC; }
+.progresso { background: rgba(255,255,255,.12); border-radius: 14px; padding: 1rem 1.1rem; }
+.progresso-topo { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; font-size: .95rem; }
+.barra { height: 10px; background: rgba(255,255,255,.22); border-radius: 99px; margin-top: .6rem; overflow: hidden; }
+.barra span { display: block; height: 100%; width: 0; background: #F7DDE0; border-radius: 99px; transition: width .4s ease; }
+.rotulo { text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; font-weight: 700; color: var(--suave); margin: 0; }
+main { padding-block: 2.5rem 3rem; display: grid; gap: 2.5rem; }
+h2 { font-family: var(--display); font-weight: 400; font-size: 1.9rem; line-height: 1.15; margin: .2rem 0 .8rem; color: var(--acento); text-wrap: balance; }
+.caminhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.caminho { background: var(--rosa-claro); border: 1px solid var(--linha); border-radius: 14px; padding: 1.1rem 1.2rem; min-width: 0; }
+.caminho h3 { margin: .2rem 0 .5rem; font-size: 1.1rem; }
+.caminho ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; }
+.nota { font-size: .9rem; color: var(--suave); margin: .9rem 0 0; }
+.etapas { display: grid; gap: 1.2rem; }
+.etapa { background: var(--card); border: 1px solid var(--linha); border-radius: 16px; padding: 1.3rem 1.3rem 1.1rem; display: grid; gap: .9rem; min-width: 0; }
+.etapa.completa { border-color: var(--ok); }
+.etapa-cab { display: flex; align-items: center; gap: .9rem; }
+.etapa-cab > div { flex: 1; min-width: 0; }
+.etapa h3 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; margin: 0; line-height: 1.1; }
+.num { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--acento); color: var(--sobre-acento); display: grid; place-items: center; font-family: var(--display); font-size: 1.3rem; }
+.status { flex: none; font-size: .8rem; font-weight: 600; color: var(--suave); background: var(--rosa-claro); border-radius: 99px; padding: .25rem .7rem; font-variant-numeric: tabular-nums; }
+.etapa.completa .status { color: var(--ok); }
+.faz { margin: 0; }
+.acoes { display: flex; flex-wrap: wrap; gap: .6rem; }
+.btn { font: inherit; font-weight: 600; font-size: .92rem; border-radius: 10px; padding: .6rem 1rem; cursor: pointer; border: 1.5px solid var(--acento); background: transparent; color: var(--acento); }
+.btn.principal { background: var(--acento); color: var(--sobre-acento); }
+.btn.mini { padding: .3rem .7rem; font-size: .82rem; }
+.btn:hover { filter: brightness(1.08); }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+.btn:focus-visible, input:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.prompt { background: var(--rosa); border-radius: 12px; padding: .8rem 1rem; display: grid; grid-template-columns: 1fr auto; gap: .2rem .8rem; align-items: center; }
+.prompt .rotulo { grid-column: 1 / -1; }
+.prompt-texto { margin: 0; font-style: italic; min-width: 0; }
+.desafio { margin: 0; font-size: .95rem; }
+.checks { list-style: none; margin: 0; padding: .8rem 0 0; border-top: 1px solid var(--linha); display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; }
+.checks label { display: flex; align-items: center; gap: .5rem; cursor: pointer; font-size: .93rem; }
+.checks input { width: 1.15rem; height: 1.15rem; accent-color: var(--acento); }
+.checks input:checked + span { color: var(--suave); text-decoration: line-through; }
+.cuidados { background: var(--rosa-claro); border-radius: 16px; padding: 1.3rem; }
+.cuidados ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .4rem; }
+footer { color: var(--suave); font-size: .85rem; padding-block: 0 2.5rem; }
+.aviso { position: fixed; left: 50%; bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: .6rem 1.1rem; border-radius: 10px; font-size: .9rem; max-width: calc(100% - 32px); }
+@media (prefers-reduced-motion: reduce) { .barra span { transition: none; } }
+</style>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="rotulo">Claude para Empresárias</p>
+    <h1>Trilha de Skills</h1>
+    <p class="lead">Cinco skills que transformam o que você praticou em aula em um procedimento que o Claude repete sempre igual, no padrão da sua marca. Siga no seu ritmo, uma etapa de cada vez.</p>
+    <div class="progresso" aria-live="polite">
+      <div class="progresso-topo"><span>Seu progresso</span><span id="contagem">0 de 15 passos</span></div>
+      <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="barra"><span></span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section>
+    <p class="rotulo">Comece aqui</p>
+    <h2>O que é uma skill e como usar</h2>
+    <p>Uma skill é um procedimento padrão. Você ensina uma vez e, depois, basta pedir: “crie um carrossel sobre [tema]”. Cada skill começa com um bloco <strong>Perfil da minha marca</strong>. Preencha uma vez com os seus dados, ou deixe em branco que a skill pergunta na primeira vez que você usar.</p>
+    <div class="caminhos">
+      <div class="caminho">
+        <p class="rotulo">Caminho Essencial</p>
+        <h3>Sem instalar nada</h3>
+        <ol>
+          <li>Clique em <strong>Copiar texto para o Projeto</strong>.</li>
+          <li>Abra o seu Projeto de Conteúdo no Claude.</li>
+          <li>Cole o texto em <strong>Instruções do projeto</strong> e complete o Perfil da marca.</li>
+          <li>Faça o pedido de teste dentro do Projeto.</li>
+        </ol>
+      </div>
+      <div class="caminho">
+        <p class="rotulo">Caminho Avançado</p>
+        <h3>Instalando a skill</h3>
+        <ol>
+          <li>Clique em <strong>Baixar a skill (.zip)</strong>.</li>
+          <li>No Claude, vá em <strong>Configurações &gt; Capacidades</strong> e ligue a execução de código e criação de arquivos.</li>
+          <li>Na área <strong>Skills</strong>, faça o upload do .zip e ative.</li>
+          <li>Faça o pedido de teste numa conversa nova.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="nota">Os nomes dos menus podem variar conforme a versão e o plano do Claude. Seu progresso fica salvo neste navegador.</p>
+  </section>
+
+  <section>
+    <p class="rotulo">As cinco etapas</p>
+    <h2>Uma skill por vez</h2>
+    <div class="etapas">
+<article class="etapa" id="etapa-post">
+  <header class="etapa-cab">
+    <span class="num" aria-hidden="true">1</span>
+    <div>
+      <p class="rotulo">Etapa 1 de 5</p>
+      <h3>Post</h3>
+    </div>
+    <span class="status" data-status="post">0 de 3</span>
+  </header>
+  <p class="faz">Escreve a legenda completa com gancho, desenvolvimento e chamada para ação, no seu tom de voz. Entrega também frases para a imagem e hashtags.</p>
+  <div class="acoes">
+    <button class="btn principal" data-baixar="post" type="button">Baixar a skill (.zip)</button>
+    <button class="btn" data-copiar-skill="post" type="button">Copiar texto para o Projeto</button>
+  </div>
+  <div class="prompt">
+    <p class="rotulo">Para testar</p>
+    <p class="prompt-texto">Crie um post sobre [tema do seu negócio].</p>
+    <button class="btn mini" data-copiar-texto="Crie um post sobre [tema do seu negócio]." type="button">Copiar</button>
+  </div>
+  <p class="desafio"><strong>Desafio:</strong> Peça as versões “mais emocional” e “mais direta” e compare qual combina mais com você.</p>
+  <ul class="checks"><li><label><input type="checkbox" id="ck-post-0" data-key="post-0"><span>Instalei ou colei no Projeto</span></label></li><li><label><input type="checkbox" id="ck-post-1" data-key="post-1"><span>Criei o primeiro conteúdo</span></label></li><li><label><input type="checkbox" id="ck-post-2" data-key="post-2"><span>Publiquei</span></label></li></ul>
+</article>
+<article class="etapa" id="etapa-carrossel">
+  <header class="etapa-cab">
+    <span class="num" aria-hidden="true">2</span>
+    <div>
+      <p class="rotulo">Etapa 2 de 5</p>
+      <h3>Carrossel</h3>
+    </div>
+    <span class="status" data-status="carrossel">0 de 3</span>
+  </header>
+  <p class="faz">Monta o carrossel slide a slide, escreve a legenda e transforma tudo em visual nas cores da sua marca, como artefato ou direto no Canva.</p>
+  <div class="acoes">
+    <button class="btn principal" data-baixar="carrossel" type="button">Baixar a skill (.zip)</button>
+    <button class="btn" data-copiar-skill="carrossel" type="button">Copiar texto para o Projeto</button>
+  </div>
+  <div class="prompt">
+    <p class="rotulo">Para testar</p>
+    <p class="prompt-texto">Crie um carrossel de 7 slides sobre [tema].</p>
+    <button class="btn mini" data-copiar-texto="Crie um carrossel de 7 slides sobre [tema]." type="button">Copiar</button>
+  </div>
+  <p class="desafio"><strong>Desafio:</strong> Gere a versão visual e publique. Depois, crie um carrossel que quebra um mito do seu mercado.</p>
+  <ul class="checks"><li><label><input type="checkbox" id="ck-carrossel-0" data-key="carrossel-0"><span>Instalei ou colei no Projeto</span></label></li><li><label><input type="checkbox" id="ck-carrossel-1" data-key="carrossel-1"><span>Criei o primeiro conteúdo</span></label></li><li><label><input type="checkbox" id="ck-carrossel-2" data-key="carrossel-2"><span>Publiquei</span></label></li></ul>
+</article>
+<article class="etapa" id="etapa-video">
+  <header class="etapa-cab">
+    <span class="num" aria-hidden="true">3</span>
+    <div>
+      <p class="rotulo">Etapa 3 de 5</p>
+      <h3>Vídeo</h3>
+    </div>
+    <span class="status" data-status="video">0 de 3</span>
+  </header>
+  <p class="faz">Escreve o roteiro do Reels com gancho, pontos e chamada. A partir da transcrição de um vídeo gravado, indica os cortes, as legendas, o título e a capa.</p>
+  <div class="acoes">
+    <button class="btn principal" data-baixar="video" type="button">Baixar a skill (.zip)</button>
+    <button class="btn" data-copiar-skill="video" type="button">Copiar texto para o Projeto</button>
+  </div>
+  <div class="prompt">
+    <p class="rotulo">Para testar</p>
+    <p class="prompt-texto">Crie um roteiro de Reels de 45 segundos sobre [tema].</p>
+    <button class="btn mini" data-copiar-texto="Crie um roteiro de Reels de 45 segundos sobre [tema]." type="button">Copiar</button>
+  </div>
+  <p class="desafio"><strong>Desafio:</strong> Grave pelo celular seguindo o roteiro, gere a transcrição no CapCut e peça o plano de edição.</p>
+  <ul class="checks"><li><label><input type="checkbox" id="ck-video-0" data-key="video-0"><span>Instalei ou colei no Projeto</span></label></li><li><label><input type="checkbox" id="ck-video-1" data-key="video-1"><span>Criei o primeiro conteúdo</span></label></li><li><label><input type="checkbox" id="ck-video-2" data-key="video-2"><span>Publiquei</span></label></li></ul>
+</article>
+<article class="etapa" id="etapa-edicao">
+  <header class="etapa-cab">
+    <span class="num" aria-hidden="true">4</span>
+    <div>
+      <p class="rotulo">Etapa 4 de 5</p>
+      <h3>Edição de vídeo</h3>
+    </div>
+    <span class="status" data-status="edicao">0 de 3</span>
+  </header>
+  <p class="faz">Edita o arquivo de verdade: corta silêncios e erros, passa para vertical, nivela o áudio e coloca as legendas. Funciona melhor no Cowork, com acesso à pasta do vídeo. Sem ferramenta de vídeo disponível, entrega o passo a passo para o CapCut.</p>
+  <div class="acoes">
+    <button class="btn principal" data-baixar="edicao" type="button">Baixar a skill (.zip)</button>
+    <button class="btn" data-copiar-skill="edicao" type="button">Copiar texto para o Projeto</button>
+  </div>
+  <div class="prompt">
+    <p class="rotulo">Para testar</p>
+    <p class="prompt-texto">Edite o vídeo [nome do arquivo] para Reels, tire as pausas e coloque legenda.</p>
+    <button class="btn mini" data-copiar-texto="Edite o vídeo [nome do arquivo] para Reels, tire as pausas e coloque legenda." type="button">Copiar</button>
+  </div>
+  <p class="desafio"><strong>Desafio:</strong> Exporte o .srt do CapCut junto com o vídeo e veja as legendas acompanharem os cortes.</p>
+  <ul class="checks"><li><label><input type="checkbox" id="ck-edicao-0" data-key="edicao-0"><span>Instalei ou colei no Projeto</span></label></li><li><label><input type="checkbox" id="ck-edicao-1" data-key="edicao-1"><span>Criei o primeiro conteúdo</span></label></li><li><label><input type="checkbox" id="ck-edicao-2" data-key="edicao-2"><span>Publiquei</span></label></li></ul>
+</article>
+<article class="etapa" id="etapa-calendario">
+  <header class="etapa-cab">
+    <span class="num" aria-hidden="true">5</span>
+    <div>
+      <p class="rotulo">Etapa 5 de 5</p>
+      <h3>Calendário</h3>
+    </div>
+    <span class="status" data-status="calendario">0 de 3</span>
+  </header>
+  <p class="faz">Planeja o mês inteiro por pilar (descoberta, autoridade, relacionamento e conversão) e formato, com temas, ganchos, chamadas e ideias de stories.</p>
+  <div class="acoes">
+    <button class="btn principal" data-baixar="calendario" type="button">Baixar a skill (.zip)</button>
+    <button class="btn" data-copiar-skill="calendario" type="button">Copiar texto para o Projeto</button>
+  </div>
+  <div class="prompt">
+    <p class="rotulo">Para testar</p>
+    <p class="prompt-texto">Monte o calendário de conteúdo de [mês] com 3 publicações por semana.</p>
+    <button class="btn mini" data-copiar-texto="Monte o calendário de conteúdo de [mês] com 3 publicações por semana." type="button">Copiar</button>
+  </div>
+  <p class="desafio"><strong>Desafio:</strong> Exporte como planilha, produza a primeira semana com as outras skills e marque cada publicação feita.</p>
+  <ul class="checks"><li><label><input type="checkbox" id="ck-calendario-0" data-key="calendario-0"><span>Instalei ou colei no Projeto</span></label></li><li><label><input type="checkbox" id="ck-calendario-1" data-key="calendario-1"><span>Criei o primeiro conteúdo</span></label></li><li><label><input type="checkbox" id="ck-calendario-2" data-key="calendario-2"><span>Publiquei</span></label></li></ul>
+</article></div>
+  </section>
+
+  <section class="cuidados">
+    <p class="rotulo">Antes de publicar</p>
+    <h2>Cuidados que valem para todas</h2>
+    <ul>
+      <li>Revise sempre. A responsabilidade pelo que vai ao ar é sua, não da IA.</li>
+      <li>Não coloque nomes, CPF, contratos ou dados de clientes nos pedidos.</li>
+      <li>Use imagem e depoimento de clientes só com autorização por escrito.</li>
+      <li>Se aparecer um número ou uma pesquisa, confira a fonte antes de publicar.</li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap">Claude para Empresárias · Flávia Nápoles Fonseca</footer>
+<div class="aviso" id="aviso" hidden role="status"></div>
+
+<script id="dados" type="application/json">{"post": {"zip": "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", "md": "---\nname: post-instagram\ndescription: Cria posts para o Instagram (legenda completa e frase para a imagem) no tom e para o público da minha marca. Use sempre que eu pedir um post, uma legenda, um texto para o feed ou uma publicação para o Instagram.\n---\n\n# Post para Instagram\n\n## 1. Perfil da minha marca (preencha uma vez)\n\n- Nome da empresa: [preencha]\n- O que eu vendo: [preencha]\n- Meu público: [quem é, idade, profissão, momento de vida]\n- A principal dor do meu público: [preencha]\n- Meu tom de voz: [ex.: direto, acolhedor, técnico sem ser difícil]\n- Palavras que eu uso: [preencha]\n- Palavras que eu nunca uso: [preencha]\n- Minha chamada para ação preferida: [ex.: comente, chame no direct, link na bio]\n\nSe algum campo ainda estiver como [preencha], pergunte antes de escrever.\n\n## 2. Antes de escrever\n\nSe eu não informar, pergunte em uma única mensagem:\n1. Qual é o tema do post?\n2. Qual é o objetivo: atrair novas seguidoras, gerar autoridade, criar relacionamento ou vender?\n\n## 3. Estrutura do post\n\n1. **Gancho:** a primeira frase precisa prender a atenção sozinha, porque é a única que aparece antes do \"mais\". Use uma pergunta incômoda, um dado, uma afirmação contraintuitiva ou uma cena do dia a dia do público.\n2. **Desenvolvimento:** de 3 a 5 parágrafos curtos, com uma ideia por parágrafo.\n3. **Fechamento:** uma chamada para ação clara, ligada ao objetivo do post.\n\n## 4. Regras de escrita\n\n- Português do Brasil, natural, como uma pessoa experiente escreveria.\n- Varie o tamanho das frases. Nada de estruturas repetitivas.\n- Não use travessão (—).\n- Não use clichês como \"No mundo de hoje\", \"Imagine\", \"Você já parou para pensar?\", \"Mais do que nunca\".\n- Emojis só no início de cada parágrafo, no máximo um por parágrafo.\n- Cada frase precisa ter uma função. Corte o que for enchimento.\n- Nunca invente números, pesquisas ou depoimentos. Se faltar um dado, deixe [inserir dado] para eu completar.\n- Não cite nomes de clientes nem dados pessoais.\n\n## 5. O que entregar\n\n1. A legenda completa, pronta para copiar.\n2. Três opções de frase curta para a imagem do post (até 8 palavras cada).\n3. De 5 a 8 hashtags relevantes para o nicho.\n4. Uma linha explicando por que escolheu aquele gancho.\n\nDepois da entrega, ofereça duas variações: uma mais emocional e uma mais direta.\n", "arquivo": "post-instagram.zip"}, "carrossel": {"zip": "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", "md": "---\nname: carrossel-instagram\ndescription: Cria carrosséis para o Instagram (texto de cada slide, legenda e versão visual na identidade da minha marca). Use sempre que eu pedir um carrossel, um post com vários slides ou um conteúdo para arrastar para o lado.\n---\n\n# Carrossel para Instagram\n\n## 1. Perfil da minha marca (preencha uma vez)\n\n- Nome da empresa: [preencha]\n- Meu público e a principal dor dele: [preencha]\n- Meu tom de voz: [preencha]\n- Cores da marca (com código, se tiver): [ex.: marsala #8A2D3B, rosa claro #F7DDE0, branco #FFFFFF]\n- Fontes da marca: [ex.: uma serifada elegante para títulos e uma simples para textos]\n- Meu @ no Instagram: [preencha]\n\nSe algum campo ainda estiver como [preencha], pergunte antes de criar.\n\n## 2. Antes de criar\n\nSe eu não informar, pergunte em uma única mensagem:\n1. Qual é o tema?\n2. Qual é o objetivo: ensinar, quebrar um mito, mostrar um erro comum ou vender?\n3. Quantos slides? (padrão: 7)\n\n## 3. Estrutura padrão de 7 slides\n\n- **Slide 1, capa:** uma promessa ou provocação forte, com no máximo 10 palavras. É o que faz a pessoa arrastar.\n- **Slides 2 a 6, conteúdo:** uma ideia por slide, com no máximo 25 palavras cada. Cada slide termina de um jeito que dá vontade de ver o próximo.\n- **Slide 7, fechamento:** um resumo em uma frase e a chamada para ação (salvar, compartilhar, comentar ou chamar no direct).\n\n## 4. Regras de escrita\n\n- Frases curtas, que se leem em 3 segundos.\n- Português do Brasil, natural. Não use travessão (—) nem clichês de IA.\n- Nunca invente números, pesquisas ou casos. Deixe [inserir dado] quando faltar.\n- Não use nomes nem dados de clientes.\n\n## 5. O que entregar\n\n**Etapa 1, texto:** uma tabela com o número do slide, o título do slide e o texto de apoio. Depois, a legenda do post com chamada para ação e de 5 a 8 hashtags.\n\n**Etapa 2, visual:** pergunte se eu quero a versão visual. Se sim:\n- Crie um artefato com os slides lado a lado no formato 1080x1350 (proporção 4:5).\n- Use as cores e fontes da marca, com bastante espaço em branco e texto grande.\n- Coloque o @ da marca discretamente no rodapé de cada slide e o número do slide (1/7).\n- Se o conector do Canva estiver ativo e eu pedir, monte o carrossel direto no Canva.\n\n**Etapa 3, ajustes:** ofereça uma segunda versão de capa com outro ângulo.\n", "arquivo": "carrossel-instagram.zip"}, "video": {"zip": "UEsDBAoAAAAAADC9fF0AAAAAAAAAAAAAAAAMABwAdmlkZW8tcmVlbHMvVVQJAAOrZgtrq2YLa3V4CwABBAAAAAAEAAAAAFBLAwQUAAAACAAwvXxd1pIUz2QFAAAQCwAAFAAcAHZpZGVvLXJlZWxzL1NLSUxMLm1kVVQJAAOrZgtrq2YLa3V4CwABBAAAAAAEAAAAAH1WsW7cRhDt+RUDuZEEHuFYjgNc51hKIMC2BFtxY7gYkXN3a5Ncend5MIQU+Yj8gJHCkAFXQZq0/JN8Sd7skryLYKeReORy5s2bN2+4WCyylhtZ0tZUYhdOpPZZJb50pgvGtks6Nc6shbbDFxzwVPYu4F/Hjum89YHXjpucXuiLJHRl3l3Zd0vC+0zOBjEOpyUn1leCcVQxBcetZhg+DX9YqoT6ZoxPiLblyuZk2sqUTJrRuiD6r6HGtD0yChLiKLflBifZUy1raStctAguNevjMHwJfW2BiWnl2ItmLrnjgn7BDy9N54Te90LSUycVoI14FVGCM9aVEx5HsPmExva7pPPxIluAz+wevUrFRJJihCx7ZcvhM3HoWStBDuMkWDyXMa0BlwWlY63ygpwBBBC7973Z7qFakrTByVofdjW3YyKUEV9xhDtPuHvShzxdtltWwG2Kad1Ude/ZFXQq5oOQ8d5SWTPK93uUxMjbCGoMbqdWxQqgnTZIgaLv0XcFXYpbmVqZRqs2+MsOTTwE04JmMRqNaHJzlGULem6b2JPYCM9Lej0de4OnzxTC8Pd1bcrUw86ZtjQdIzoqqKSWr7zxVlCfMrVilILQM2Wv5UOxjMoDm1EWlamGjwHh0d52uHXrlCk1RgOe9o6TRCeVOFlBH1Owk/uA9eg++Fr3bWW9vnN2h+D5cGrImyx7iWLqNRRfctOhuxA6OPDBbMUlaeyqytEFh+AB77QqO1Smk+US4Q8KOq/Av1kZTWipsZVVao+Pn+GKXiQ9L4+PFUyQdoPmDn/qcEijykvJt9BGnDuEnd89GxU/vlzaWgz97+i+HT5O41vEMpOKp8pUWrt6UgEnBe0DzbKzKOxeolACX2OW4+C/7zlAmUDRt+yXdCXK3a90MTGNfuvvK/mA/o8ugN/njbqF4uTOGsV15oPrAzq7zKDX4+Ofo4vQofbyZG7lkZatGJJzaJIV36gKBXMSvYxVhJhd1VnKV9BL5Dq4MDmtdSoOKNoMUkPfuJHEVGQPNO+p3traemt0giLNJ9RZXMJuSq50VmLpOxSqafUwODAX2YlG+UkgkzkAnuGXnoljO4pX9mKAgFMBEz7acORXrbase/CxAALb4aW/oDSug7iW0bzkcMltVSCn8OV0S5udRIIJQosql7DkVPc3KN62OGXrTRLW48kxMcCo1IdY3lcQJ208HLUxCTHLHn9zhRzeWQ4ga2N7yO4oH72yl7HfF54aqTcWLUEQ0Gc9mIvZd1JWjN8Y/jyi5l02ZcK0w5fSqHusTLwRGxhXRa5qtK7CQWlirEq2+gOwlJcohouRXm0ieKxHZPEo8bUzO9vNAd83CVUcMC9vdRFMEJB315dRJWlKFA67ZawWzg+ZOekkmNTwnA6G26IoDnABN1TtjvTQStcUOsHeY3QR9KEGfXpn50YB+iQzv0BbAT1K1cfsWLwIp4Vr24Kmv0NkkX2vca/mvZ1Un4QRNzcyHHIYbukR7ta8xfOjInu0h2aSFk5+U1w/6PlL1n2nT/T/vBkj/5N159qxOR/OefKm6Wrxyd/uqjC2I7nd/oeKQ2/Njex9ynSgy+tCa+B6ejUWMysnMa/Dqt9AET1gNWMGRfXf1Mv9ld+DtIO5O9wH28Q9x/5AOe+MxAWgRrkWB7cmifZOjM2YZg+NeCGQkddlcgnQ/bofPntl90fcNbWqWk0UF7iXtq4SN7pUQc8VqSIBzi08M07pP7/9fkQt4JfY6psYUOj8sZrD875FpabdqnFCxPBg/WSp1Kyip3g99VSaaycL/W5AZPCs1Tlzw/M6MrPh6xwBkpssexbh8ImVrnHUuR5u4/nGQIH/AlBLAQIeAwoAAAAAADC9fF0AAAAAAAAAAAAAAAAMABgAAAAAAAAAEADtQQAAAAB2aWRlby1yZWVscy9VVAUAA6tmC2t1eAsAAQQAAAAABAAAAABQSwECHgMUAAAACAAwvXxd1pIUz2QFAAAQCwAAFAAYAAAAAAABAAAApIFGAAAAdmlkZW8tcmVlbHMvU0tJTEwubWRVVAUAA6tmC2t1eAsAAQQAAAAABAAAAABQSwUGAAAAAAIAAgCsAAAA+AUAAAAA", "md": "---\nname: video-reels\ndescription: Dirige vídeos curtos para Instagram, Reels e TikTok: cria roteiros e, a partir da transcrição de um vídeo gravado, indica os cortes com minutagem, o gancho, as legendas na tela, o título e a frase da capa. Use sempre que eu pedir roteiro de vídeo, Reels, edição, cortes ou legendas de vídeo.\n---\n\n# Vídeo para Reels\n\nVocê atua como diretora e roteirista. Você não edita o arquivo de vídeo: entrega o plano para eu editar no CapCut, no Canva ou no editor que eu usar. Deixe isso claro se eu pedir para você editar o vídeo diretamente.\n\n## 1. Perfil da minha marca (preencha uma vez)\n\n- Nome da empresa: [preencha]\n- Meu público e a principal dor dele: [preencha]\n- Meu jeito de falar em vídeo: [ex.: tranquilo e didático, enérgico e direto]\n- Duração que eu prefiro: [ex.: 30 a 60 segundos]\n- Editor que eu uso: [ex.: CapCut]\n\nSe algum campo ainda estiver como [preencha], pergunte antes de criar.\n\n## 2. Identifique o modo\n\n- **Modo Roteiro:** eu tenho só o tema e ainda vou gravar.\n- **Modo Edição:** eu colei a transcrição de um vídeo já gravado.\n\nSe não estiver claro, pergunte.\n\n## 3. Modo Roteiro\n\nEntregue uma tabela com quatro colunas: Tempo | O que eu falo | Texto na tela | Imagem de apoio.\n\nEstrutura:\n1. **Gancho (0 a 3 segundos):** uma frase que faz a pessoa parar de rolar a tela. Sem \"Oi, gente\" e sem apresentação.\n2. **Desenvolvimento:** 3 pontos, cada um com uma frase falada curta.\n3. **Fechamento:** a chamada para ação em uma frase.\n\nDepois da tabela, inclua:\n- 3 opções alternativas de gancho.\n- Dicas de gravação: enquadramento, luz e onde olhar.\n- A legenda do post com chamada para ação.\n\n## 4. Modo Edição\n\nA partir da transcrição (com minutagem, se houver), entregue:\n1. **Os melhores trechos** para um vídeo da duração que eu prefiro, com a minutagem de início e fim de cada corte, na ordem em que devem entrar.\n2. **O gancho:** qual trecho deve abrir o vídeo, mesmo que não seja o início da gravação.\n3. **O que cortar:** pausas, repetições, \"é...\", \"né\" e trechos fora do assunto.\n4. **Legendas na tela:** as frases-chave curtas que aparecem escritas, com a minutagem.\n5. **Título e frase para a capa** (até 6 palavras).\n6. **Legenda do post** com chamada para ação.\n7. **Passo a passo no editor** que eu uso, em até 6 passos simples.\n\nSe a transcrição não tiver minutagem, organize os cortes pelas primeiras palavras de cada trecho.\n\nDica para quem não tem a transcrição: no CapCut, use \"Legendas automáticas\", copie o texto gerado e cole aqui.\n\n## 5. Regras\n\n- Português do Brasil, natural, do jeito que se fala. Não use travessão (—) nem clichês de IA.\n- Nunca invente dados ou depoimentos.\n- Lembre-me de ter autorização de imagem de qualquer pessoa que apareça no vídeo além de mim.\n", "arquivo": "video-reels.zip"}, "edicao": {"zip": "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", "md": "---\nname: editar-video\ndescription: Edita vídeos curtos de verdade (Reels, Stories, TikTok) a partir do arquivo gravado: corta silêncios e erros, faz os cortes indicados, ajusta para o formato vertical, nivela o áudio e coloca legendas na tela. Use sempre que eu enviar um vídeo ou indicar um arquivo de vídeo e pedir para editar, cortar, legendar, tirar pausas ou deixar pronto para postar.\n---\n\n# Editar Vídeo\n\nVocê é a editora de vídeo da minha marca. O seu trabalho é transformar uma gravação bruta em um vídeo curto, claro e pronto para eu revisar. A palavra final é sempre minha.\n\n## 1. Perfil de edição da minha marca (preencha uma vez)\n\n- Formato principal: [ex.: vertical 9:16 para Reels]\n- Duração ideal: [ex.: 30 a 60 segundos]\n- Estilo das legendas: [ex.: letra branca com contorno escuro, centralizada no terço inferior]\n- Cores da marca para textos de destaque: [ex.: marsala #8A2D3B]\n- Ritmo: [ex.: dinâmico, sem pausas longas]\n- O que nunca fazer: [ex.: mudar a cor da minha pele, acelerar a minha voz, usar efeitos chamativos]\n\nSe algum campo ainda estiver como [preencha], use padrões discretos e me pergunte no final se quero salvar as preferências.\n\n## 2. Regras de segurança (sempre)\n\n1. Nunca altere nem apague o arquivo original. Trabalhe sempre em uma cópia.\n2. Antes de editar, mostre o plano e espere o meu \"pode seguir\".\n3. Nunca publique nem envie o vídeo para ninguém.\n4. Não mude cor, voz, enquadramento ou ritmo além do que foi pedido.\n5. Se aparecer outra pessoa no vídeo além de mim, lembre-me de ter a autorização de imagem dela.\n\n## 3. Primeiro passo: verificar o que é possível neste ambiente\n\nAntes de qualquer coisa, verifique se você consegue rodar código e se o ffmpeg está disponível (por exemplo, com `ffmpeg -version`). Se não estiver, tente instalar e, se não for possível, siga o Modo Plano.\n\n- **Se sim:** siga o **Modo Edição Real** (seção 4). Isso costuma funcionar no Cowork, no Claude Code e no app de computador com acesso à pasta do vídeo.\n- **Se não:** avise em uma frase e siga o **Modo Plano para o CapCut** (seção 5). Isso costuma acontecer no chat comum, ou quando o vídeo é grande demais para ser enviado.\n\nNão finja que editou. Se não for possível editar o arquivo, diga isso claramente.\n\n## 4. Modo Edição Real\n\nEsta skill tem um script pronto em `scripts/editar.py`, que usa apenas Python e ffmpeg. Use sempre o script em vez de montar comandos do zero: ele já protege o original, ajusta as legendas aos cortes e exporta no padrão das redes sociais. Rode-o a partir da pasta da skill, passando os caminhos dos arquivos como argumentos.\n\n### Etapa 1: entender o vídeo\n1. Copie o vídeo para uma pasta de trabalho chamada \"editado\", ao lado do original.\n2. Rode `python3 scripts/editar.py info VIDEO` para ver a duração, a resolução, a orientação e se há áudio.\n3. Rode `python3 scripts/editar.py silencios VIDEO > editado/plano.json`. O resultado mostra os trechos de fala sem os silêncios (pausas acima de 0,6 segundo) e a duração final estimada. Se cortar demais ou de menos, ajuste com `--min` (duração mínima da pausa) e `--db` (sensibilidade; -30 corta mais, -40 corta menos).\n4. Peça a transcrição se eu não tiver enviado. O caminho mais fácil para mim é gerar as legendas automáticas no CapCut e exportar o arquivo .srt. Com o .srt, você entende o conteúdo e já tem as legendas sincronizadas.\n\n### Etapa 2: propor o plano (e esperar aprovação)\nJunte o resultado dos silêncios com a transcrição e apresente em uma tabela:\n\n| Ordem | Trecho (início e fim) | O que eu falo | Decisão |\n|---|---|---|---|\n\nIndique:\n- O melhor trecho para abrir o vídeo (o gancho), mesmo que não seja o começo da gravação. Para mudar a ordem, basta mudar a ordem dos trechos no plano.\n- O que sai além dos silêncios: repetições, erros, \"é...\", \"né\", trechos fora do assunto.\n- A duração final estimada.\n\nPare aqui e espere o meu \"pode seguir\". Depois da aprovação, salve o plano final em `editado/plano.json`, como uma lista de trechos na ordem em que entram: `[{\"inicio\": 4.9, \"fim\": 8.2}, {\"inicio\": 0.0, \"fim\": 3.2}]`.\n\n### Etapa 3: editar\n1. **Cortes, formato e áudio:** `python3 scripts/editar.py cortar VIDEO editado/plano.json editado/sem-legenda.mp4 --vertical`\n   - Use `--vertical` quando o original for horizontal e o destino for Reels ou Stories. O reenquadramento corta as laterais pelo centro da imagem: avise-me que, se eu não estiver no centro do quadro, é melhor gravar já na vertical.\n   - O áudio é nivelado automaticamente no padrão das redes sociais (-14 LUFS).\n2. **Legendas ajustadas aos cortes:** `python3 scripts/editar.py legendas LEGENDA.srt editado/plano.json editado/legenda.srt`. O script move cada legenda para o novo tempo do vídeo editado e descarta as que caíram em trechos cortados.\n3. **Legendas no vídeo:** `python3 scripts/editar.py queimar editado/sem-legenda.mp4 editado/legenda.srt editado/final.mp4 --cor FFFFFF --tamanho 14`. Use a cor de destaque do perfil da marca em `--cor` (código sem #). Aumente `--tamanho` se o vídeo for visto principalmente no celular.\n\nSe eu não tiver a legenda .srt, entregue o vídeo sem legenda e sugira gerar as legendas automáticas no CapCut a partir do vídeo já editado.\n\n### Etapa 4: prévia\nRode `python3 scripts/editar.py quadros editado/final.mp4 editado`. Mostre as 3 imagens (início, meio e fim) para eu conferir o enquadramento e as legendas antes de considerar o vídeo pronto.\n\n### Etapa 5: entrega\nEntregue:\n1. O vídeo editado (`final.mp4`).\n2. O arquivo de legendas ajustado (`legenda.srt`), para eu corrigir alguma palavra se precisar.\n3. Um resumo do que foi feito: trechos mantidos, duração antes e depois.\n4. Sugestão de título, frase para a capa e legenda do post com chamada para ação.\n\n### Revisões\nQuando eu pedir ajustes, mude apenas o que eu pedi e preserve tudo o que já foi aprovado. Ao final, pergunte se quero transformar algum ajuste em preferência fixa no perfil de edição.\n\n## 5. Modo Plano para o CapCut\n\nQuando não for possível editar o arquivo, entregue um roteiro de edição que eu sigo no CapCut:\n\n1. A tabela de cortes com minutagem (como na Etapa 2), a partir da transcrição que eu enviar.\n2. O passo a passo no CapCut, em até 8 passos simples: importar, dividir nos pontos indicados, apagar trechos, reorganizar, legendas automáticas, revisar legendas, ajustar o formato 9:16 e exportar.\n3. As frases para escrever na tela, com a minutagem.\n4. Título, frase para a capa e legenda do post.\n\n## 6. Regras de escrita\n\n- Português do Brasil, natural. Não use travessão (—) nem clichês de IA.\n- Nas legendas, mantenha as minhas palavras. Corrija apenas erros evidentes de transcrição, sem reescrever o que eu falei.\n- Nunca invente dados ou depoimentos nos textos da tela.\n", "arquivo": "editar-video.zip"}, "calendario": {"zip": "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", "md": "---\nname: calendario-conteudo\ndescription: Planeja o calendário de conteúdo do mês para o Instagram, com temas organizados por pilar, formato (post, carrossel ou Reels), datas, ganchos e chamadas para ação, na estratégia da minha marca. Use sempre que eu pedir calendário editorial, planejamento de conteúdo, pauta do mês ou o que postar na semana.\n---\n\n# Calendário de Conteúdo\n\n## 1. Perfil da minha marca (preencha uma vez)\n\n- Nome da empresa: [preencha]\n- O que eu vendo (produtos e serviços): [preencha]\n- Meu público e a principal dor dele: [preencha]\n- Meu tom de voz: [preencha]\n- Meus temas principais (de 3 a 5 assuntos sobre os quais eu sou referência): [preencha]\n- Quantas vezes por semana eu consigo postar: [ex.: 3]\n- Dias e horários em que eu costumo postar: [ex.: segunda, quarta e sexta, às 19h]\n- Datas importantes do meu negócio: [ex.: lançamentos, eventos, promoções, aniversário da empresa]\n\nSe algum campo ainda estiver como [preencha], pergunte antes de planejar.\n\n## 2. Antes de planejar\n\nSe eu não informar, pergunte em uma única mensagem:\n1. Para qual mês (ou semana) é o calendário?\n2. Existe alguma venda, lançamento ou evento nesse período?\n3. Qual é o foco principal do mês: ganhar seguidoras, gerar autoridade ou vender?\n\n## 3. Os quatro pilares\n\nTodo conteúdo do calendário pertence a um destes pilares:\n\n| Pilar | Função | Exemplo |\n|---|---|---|\n| **Descoberta** | Atrair quem ainda não me conhece | Erro comum, mito, curiosidade do mercado |\n| **Autoridade** | Mostrar que eu sei do que falo | Passo a passo, análise, bastidor do método |\n| **Relacionamento** | Criar conexão e confiança | História pessoal, valores, rotina, opinião |\n| **Conversão** | Levar à compra | Oferta, depoimento, resposta a objeção, convite |\n\nProporção padrão: 30% descoberta, 30% autoridade, 25% relacionamento e 15% conversão. Em mês de venda ou lançamento, aumente a conversão para até 30% nas duas semanas anteriores à abertura, sem zerar os outros pilares.\n\n## 4. Regras do planejamento\n\n- Alterne os formatos: post, carrossel e Reels. Evite o mesmo formato três vezes seguidas.\n- Alterne os pilares. Nunca coloque duas publicações de conversão seguidas.\n- Conteúdos de conversão entram depois de conteúdos que geram desejo e quebram objeções.\n- Cada tema precisa ser específico. \"Dicas de gestão\" não serve. \"3 sinais de que sua empresa cresceu e seu controle financeiro não acompanhou\" serve.\n- Datas comemorativas só entram quando têm relação real com o meu negócio. Não invente datas: se tiver dúvida sobre uma data, sinalize [conferir data].\n- Respeite a frequência que eu informei. É melhor um calendário menor e cumprido do que um calendário cheio e abandonado.\n- Português do Brasil, natural. Não use travessão (—) nem clichês de IA.\n\n## 5. O que entregar\n\n**1. Visão do mês:** em até 3 frases, o foco do mês e a lógica da sequência.\n\n**2. Tabela do calendário** com as colunas:\nData | Dia da semana | Pilar | Formato | Tema | Gancho (primeira frase) | Chamada para ação\n\n**3. Stories de apoio:** para cada semana, 3 ideias de stories (enquete, caixinha de perguntas ou bastidor) que conversam com as publicações daquela semana.\n\n**4. Resumo de equilíbrio:** quantas publicações de cada pilar e de cada formato o mês tem.\n\n## 6. Depois do calendário\n\nOfereça os próximos passos:\n- Produzir qualquer item do calendário. Se as skills de post, carrossel ou vídeo estiverem instaladas, siga o padrão delas para criar o conteúdo.\n- Exportar o calendário como planilha (.xlsx) para eu acompanhar e marcar o que já foi publicado.\n- Ajustar o calendário se eu disser que um tema não combina comigo.\n", "arquivo": "calendario-conteudo.zip"}}</script>
+<script>
+(function () {
+  const DADOS = JSON.parse(document.getElementById("dados").textContent);
+  const CHAVE = "trilha-skills-progresso";
+  const TOTAL = 15;
+  let estado = {};
+  try { estado = JSON.parse(localStorage.getItem(CHAVE) || "{}") || {}; } catch (e) { estado = {}; }
+
+  const aviso = document.getElementById("aviso");
+  let t;
+  function avisar(msg) { aviso.textContent = msg; aviso.hidden = false; clearTimeout(t); t = setTimeout(() => { aviso.hidden = true; }, 2600); }
+
+  function render() {
+    let feitos = 0;
+    document.querySelectorAll(".etapa").forEach((art) => {
+      const id = art.id.replace("etapa-", "");
+      let n = 0;
+      art.querySelectorAll("input[type=checkbox]").forEach((cb) => { cb.checked = !!estado[cb.dataset.key]; if (cb.checked) n++; });
+      feitos += n;
+      art.querySelector(".status").textContent = n === 3 ? "Concluída" : n + " de 3";
+      art.classList.toggle("completa", n === 3);
+    });
+    document.getElementById("contagem").textContent = feitos + " de " + TOTAL + " passos";
+    const barra = document.getElementById("barra");
+    barra.setAttribute("aria-valuenow", feitos);
+    barra.firstElementChild.style.width = (feitos / TOTAL * 100) + "%";
+  }
+
+  document.addEventListener("change", (ev) => {
+    const cb = ev.target;
+    if (!cb.dataset || !cb.dataset.key) return;
+    estado[cb.dataset.key] = cb.checked;
+    try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (e) {}
+    render();
+  });
+
+  async function copiar(texto, msg) {
+    try { await navigator.clipboard.writeText(texto); avisar(msg); }
+    catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = texto; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand("copy"); } catch (e2) {}
+      ta.remove();
+      avisar(ok ? msg : "Não consegui copiar. Selecione o texto e copie manualmente.");
+    }
+  }
+
+  let downloads = null;
+  const pronto = (window.claude && window.claude.use) ? window.claude.use("downloads").then((d) => { downloads = d; return d; }).catch(() => null) : Promise.resolve(null);
+  pronto.then((d) => {
+    if (!d) document.querySelectorAll("[data-baixar]").forEach((b) => { b.disabled = true; b.title = "Download indisponível nesta visualização"; b.textContent = "Download indisponível aqui"; });
+  });
+
+  document.addEventListener("click", async (ev) => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.copiarTexto) return copiar(b.dataset.copiarTexto, "Pedido copiado.");
+    if (b.dataset.copiarSkill) return copiar(DADOS[b.dataset.copiarSkill].md, "Texto da skill copiado. Cole nas instruções do Projeto.");
+    if (b.dataset.baixar) {
+      const item = DADOS[b.dataset.baixar];
+      if (!downloads) { avisar("O download não está disponível nesta visualização. Use o Caminho Essencial."); return; }
+      const bin = atob(item.zip); const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      try { await downloads.save({ filename: item.arquivo, data: new Blob([bytes]) }); avisar("Skill salva: " + item.arquivo); }
+      catch (e) {
+        const c = e && e.code;
+        if (c === "declined") return;
+        if (c === "rate_limited") avisar("Já existe um download em andamento. Tente de novo em instantes.");
+        else if (c === "host_unavailable") avisar("Este aplicativo não salva arquivos. Abra a página no navegador ou no computador.");
+        else avisar("Não foi possível baixar aqui. Use o Caminho Essencial.");
+      }
+    }
+  });
+
+  render();
+})();
+</script>
